@@ -90,6 +90,7 @@ class TodayHabitChecklist extends ConsumerWidget {
             : 'Conquistas desbloqueadas: $titles',
         kind: PulseSnackKind.success,
       );
+      ref.read(reviewPrompterProvider).maybeAskAfterUnlocks(unlocked);
     }
   }
 

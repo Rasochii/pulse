@@ -155,57 +155,88 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen>
   Widget build(BuildContext context) {
     return PulseShellTabs(
       selectTab: _selectTab,
-      child: Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: IndexedStack(
-          index: _index,
-          children: const [
-            DashboardTab(),
-            HabitsListTab(),
-            InsightsTab(),
-            ProfileTab(),
-          ],
-        ),
-        bottomNavigationBar: NavigationBar(
-          height: 64,
-          selectedIndex: _index,
-          onDestinationSelected: _selectTab,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.space_dashboard_outlined),
-              selectedIcon: Icon(
-                Icons.space_dashboard_rounded,
-                color: PulseColors.accent,
+      child: BackToFirstTab(
+        index: _index,
+        onSelectTab: _selectTab,
+        child: Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          body: IndexedStack(
+            index: _index,
+            children: const [
+              DashboardTab(),
+              HabitsListTab(),
+              InsightsTab(),
+              ProfileTab(),
+            ],
+          ),
+          bottomNavigationBar: NavigationBar(
+            height: 64,
+            selectedIndex: _index,
+            onDestinationSelected: _selectTab,
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.space_dashboard_outlined),
+                selectedIcon: Icon(
+                  Icons.space_dashboard_rounded,
+                  color: PulseColors.accent,
+                ),
+                label: 'Início',
               ),
-              label: 'Início',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.list_alt_outlined),
-              selectedIcon: Icon(
-                Icons.list_alt_rounded,
-                color: PulseColors.accent,
+              NavigationDestination(
+                icon: Icon(Icons.list_alt_outlined),
+                selectedIcon: Icon(
+                  Icons.list_alt_rounded,
+                  color: PulseColors.accent,
+                ),
+                label: 'Hábitos',
               ),
-              label: 'Hábitos',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.lightbulb_outline_rounded),
-              selectedIcon: Icon(
-                Icons.lightbulb_rounded,
-                color: PulseColors.accent,
+              NavigationDestination(
+                icon: Icon(Icons.lightbulb_outline_rounded),
+                selectedIcon: Icon(
+                  Icons.lightbulb_rounded,
+                  color: PulseColors.accent,
+                ),
+                label: 'Insights',
               ),
-              label: 'Insights',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(
-                Icons.person_rounded,
-                color: PulseColors.accent,
+              NavigationDestination(
+                icon: Icon(Icons.person_outline_rounded),
+                selectedIcon: Icon(
+                  Icons.person_rounded,
+                  color: PulseColors.accent,
+                ),
+                label: 'Perfil',
               ),
-              label: 'Perfil',
-            ),
-          ],
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Voltar numa aba que não é a inicial leva à inicial; na inicial, o sistema
+/// fecha o app normalmente (sem diálogo de "deseja sair?", que o Android
+/// desaconselha e quebra a animação do voltar preditivo).
+class BackToFirstTab extends StatelessWidget {
+  const BackToFirstTab({
+    super.key,
+    required this.index,
+    required this.onSelectTab,
+    required this.child,
+  });
+
+  final int index;
+  final ValueChanged<int> onSelectTab;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: index == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) onSelectTab(0);
+      },
+      child: child,
     );
   }
 }

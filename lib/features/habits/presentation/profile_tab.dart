@@ -18,6 +18,7 @@ import '../../gamification/domain/achievement_defs.dart';
 import '../../gamification/domain/level_curve.dart';
 import '../../gamification/presentation/achievements_catalog_screen.dart';
 import '../../gamification/presentation/gamification_providers.dart';
+import '../../settings/presentation/support_pulse_panel.dart';
 import '../../settings/presentation/theme_provider.dart';
 import '../../wellbeing/presentation/wellbeing_history_screen.dart';
 
@@ -497,6 +498,8 @@ class _ProfileTabState extends ConsumerState<ProfileTab> {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),
+              const SupportPulsePanel(),
               const SizedBox(height: 16),
               GlassPanel(
                 padding: const EdgeInsets.all(4),

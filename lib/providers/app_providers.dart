@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../core/analytics/analytics_gateway.dart';
 import '../core/database/app_database.dart';
 import '../core/notifications/habit_notification_scheduler.dart';
+import '../core/rating/review_prompt.dart';
 import '../core/router/app_router.dart';
 import '../core/sync/pulse_sync_engine.dart';
 import '../core/sync/sync_outbox_writer.dart';
@@ -91,6 +92,11 @@ final gamificationCoordinatorProvider =
     analytics: ref.watch(analyticsGatewayProvider),
     syncOutbox: ref.watch(syncOutboxWriterProvider),
   );
+});
+
+/// Pede avaliação na Play depois de uma conquista-marco.
+final reviewPrompterProvider = Provider<ReviewPrompter>((ref) {
+  return ReviewPrompter();
 });
 
 /// Conquistas desbloqueadas pela última conclusão, à espera de aviso na UI.
