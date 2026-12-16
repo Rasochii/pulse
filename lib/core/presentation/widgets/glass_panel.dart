@@ -35,7 +35,12 @@ class GlassPanel extends StatelessWidget {
               color: cs.outline.withValues(alpha: borderAlpha),
             ),
           ),
-          child: Padding(padding: padding, child: child),
+          // Superfície própria para o efeito de toque (ListTile, InkWell):
+          // sem ela, o fundo do painel cobre o ripple.
+          child: Material(
+            type: MaterialType.transparency,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );

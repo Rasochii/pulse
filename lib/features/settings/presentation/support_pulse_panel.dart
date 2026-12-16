@@ -79,47 +79,43 @@ class SupportPulsePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlassPanel(
       padding: const EdgeInsets.all(4),
-      // O fundo do GlassPanel esconderia o efeito de toque dos ListTile.
-      child: Material(
-        type: MaterialType.transparency,
-        child: Column(
-          children: [
-            if (showRate ?? kInAppReviewSupported)
-              ListTile(
-                leading: Icon(
-                  Icons.star_outline_rounded,
-                  color: PulseColors.accent,
-                ),
-                title: const Text('Avaliar o Pulse'),
-                subtitle: const Text(
-                  'Sua nota na Play ajuda outras pessoas a encontrar o app.',
-                ),
-                trailing: const Icon(Icons.open_in_new_rounded, size: 20),
-                onTap: () => _rate(context),
-              ),
-            Builder(
-              builder: (tileContext) => ListTile(
-                leading: Icon(Icons.share_outlined, color: PulseColors.accent),
-                title: const Text('Indicar para um amigo'),
-                subtitle: const Text(
-                  'Mande o link do Pulse pelo WhatsApp, e-mail ou onde preferir.',
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => _share(tileContext),
-              ),
-            ),
+      child: Column(
+        children: [
+          if (showRate ?? kInAppReviewSupported)
             ListTile(
               leading: Icon(
-                Icons.mail_outline_rounded,
+                Icons.star_outline_rounded,
                 color: PulseColors.accent,
               ),
-              title: const Text('Enviar sugestão ou problema'),
-              subtitle: const Text('Fale direto com quem faz o Pulse.'),
+              title: const Text('Avaliar o Pulse'),
+              subtitle: const Text(
+                'Sua nota na Play ajuda outras pessoas a encontrar o app.',
+              ),
               trailing: const Icon(Icons.open_in_new_rounded, size: 20),
-              onTap: () => _sendFeedback(context),
+              onTap: () => _rate(context),
             ),
-          ],
-        ),
+          Builder(
+            builder: (tileContext) => ListTile(
+              leading: Icon(Icons.share_outlined, color: PulseColors.accent),
+              title: const Text('Indicar para um amigo'),
+              subtitle: const Text(
+                'Mande o link do Pulse pelo WhatsApp, e-mail ou onde preferir.',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => _share(tileContext),
+            ),
+          ),
+          ListTile(
+            leading: Icon(
+              Icons.mail_outline_rounded,
+              color: PulseColors.accent,
+            ),
+            title: const Text('Enviar sugestão ou problema'),
+            subtitle: const Text('Fale direto com quem faz o Pulse.'),
+            trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+            onTap: () => _sendFeedback(context),
+          ),
+        ],
       ),
     );
   }
